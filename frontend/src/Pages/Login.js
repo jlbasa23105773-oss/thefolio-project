@@ -38,7 +38,7 @@ const Login = () => {
                     <p className="form-subtitle">Log in to access your saved guitar tabs and lessons.</p>
 
                     {/* Display error message if login fails */}
-                    {error && <p style={{ color: '#ff4d4d', textAlign: 'center', marginBottom: '15px' }}>{error}</p>}
+                    {error && <p className="error" role="alert">{error}</p>}
 
                     <div className="form-group">
                         <label>Email Address</label>

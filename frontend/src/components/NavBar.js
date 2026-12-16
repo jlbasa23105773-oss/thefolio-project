@@ -49,16 +49,11 @@ const NavBar = () => {
                             
                             {/* Admin Link - Lalabas lang kung admin si user */}
                             {user.role === 'admin' && (
-                                <li><NavLink to="/admin" style={{ color: 'var(--accent)' }}>Dashboard</NavLink></li>
+                                <li><NavLink to="/admin" className="nav-admin">Dashboard</NavLink></li>
                             )}
 
                             <li>
-                                <button 
-                                    onClick={handleLogout}
-                                    style={{ background: 'none', border: 'none', color: 'inherit', cursor: 'pointer', fontWeight: '600', opacity: '0.7' }}
-                                >
-                                    Logout
-                                </button>
+                                <button className="nav-btn" onClick={handleLogout}>Logout</button>
                             </li>
                         </>
                     ) : (
@@ -71,12 +66,8 @@ const NavBar = () => {
 
                     {/* Theme Toggle Button */}
                     <li>
-                        <button id="theme-toggle" aria-label="Toggle Dark Mode" onClick={toggleTheme}>
-                            <img 
-                                id="theme-icon" 
-                                src={theme === 'light' ? '/assets/dark.jpg' : '/assets/light.jpg'} 
-                                alt="Theme Toggle" 
-                            />
+                        <button id="theme-toggle" aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`} onClick={toggleTheme}>
+                            {theme === 'light' ? 'Dark' : 'Light'}
                         </button>
                     </li>
                 </ul>

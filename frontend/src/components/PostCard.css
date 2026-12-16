@@ -1,16 +1,14 @@
 .post-card {
-    background: #1a1a1a;
-    border: 1px solid #333;
+    background: var(--surface);
+    border: 1px solid var(--line);
     border-radius: 12px;
     padding: 15px;
     margin-bottom: 20px;
-    transition: box-shadow 0.3s ease;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    transition: border-color .15s ease;
+    
 }
 
-.post-card:hover {
-    box-shadow: 0 4px 16px rgba(241, 196, 15, 0.2);
-}
+.post-card:hover { border-color: var(--muted); }
 
 /* ===== POST HEADER ===== */
 .post-header {
@@ -29,7 +27,7 @@
     height: 40px;
     border-radius: 50%;
     object-fit: cover;
-    background: #333;
+    background: var(--line);
 }
 
 .post-header-info {
@@ -38,20 +36,20 @@
 
 .post-header-info h4 {
     margin: 0;
-    color: #f1c40f;
+    color: var(--accent-text);
     font-size: 0.95rem;
     font-weight: 600;
 }
 
 .post-header-info small {
     display: block;
-    color: #888;
+    color: var(--muted);
     font-size: 0.85rem;
 }
 
 .post-title {
     margin: 0;
-    color: #fff;
+    color: var(--text);
     font-size: 1.1rem;
     font-weight: 600;
     line-height: 1.4;
@@ -64,7 +62,7 @@
 
 .post-body p {
     margin: 0 0 12px 0;
-    color: #ddd;
+    color: var(--muted);
     line-height: 1.6;
     word-wrap: break-word;
     white-space: pre-wrap;
@@ -79,7 +77,7 @@
     max-height: 400px;
     border-radius: 8px;
     object-fit: cover;
-    background: #0a0a0a;
+    background: var(--bg);
     margin-top: 8px;
 }
 
@@ -89,11 +87,11 @@
     align-items: center;
     gap: 8px;
     padding: 8px 0;
-    border-top: 1px solid #222;
-    border-bottom: 1px solid #222;
+    border-top: 1px solid var(--surface);
+    border-bottom: 1px solid var(--surface);
     margin: 8px 0;
     font-size: 0.9rem;
-    color: #888;
+    color: var(--muted);
 }
 
 .reaction-emoji-group {
@@ -113,14 +111,14 @@
 }
 
 .reaction-count-text:hover {
-    color: #f1c40f;
+    color: var(--accent-text);
 }
 
 /* ===== POST ACTIONS ===== */
 .post-actions {
     display: flex;
     gap: 0;
-    border-top: 1px solid #222;
+    border-top: 1px solid var(--surface);
     padding-top: 8px;
 }
 
@@ -137,7 +135,7 @@
     width: 100%;
     background: none;
     border: none;
-    color: #888;
+    color: var(--muted);
     padding: 8px 12px;
     border-radius: 6px;
     cursor: pointer;
@@ -151,13 +149,13 @@
 }
 
 .react-btn:hover {
-    background: rgba(241, 196, 15, 0.1);
-    color: #f1c40f;
+    background: color-mix(in srgb, var(--accent-text) 10%, transparent);
+    color: var(--accent-text);
 }
 
 .react-btn.active {
-    background: rgba(241, 196, 15, 0.15);
-    color: #f1c40f;
+    background: color-mix(in srgb, var(--accent-text) 15%, transparent);
+    color: var(--accent-text);
     font-weight: 600;
 }
 
@@ -170,14 +168,14 @@
     position: absolute;
     bottom: calc(100% + 8px);
     left: 0;
-    background: #1a1a1a;
-    border: 1px solid #333;
+    background: var(--surface);
+    border: 1px solid var(--line);
     padding: 8px;
     border-radius: 12px;
     display: flex;
     gap: 4px;
     z-index: 100;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.8);
+    box-shadow: 0 12px 32px rgba(0,0,0,.35);
     animation: slideUp 0.2s ease-out;
 }
 
@@ -193,8 +191,8 @@
 }
 
 .reaction-option {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: var(--surface-2);
+    border: 1px solid var(--surface-2);
     padding: 8px 12px;
     border-radius: 8px;
     cursor: pointer;
@@ -203,16 +201,16 @@
     flex-direction: column;
     align-items: center;
     gap: 4px;
-    color: #ddd;
+    color: var(--muted);
     font-size: 0.75rem;
     font-weight: 500;
     white-space: nowrap;
 }
 
 .reaction-option:hover {
-    background: rgba(241, 196, 15, 0.2);
-    border-color: #f1c40f;
-    color: #f1c40f;
+    background: color-mix(in srgb, var(--accent-text) 20%, transparent);
+    border-color: var(--accent-text);
+    color: var(--accent-text);
     transform: translateY(-2px);
 }
 
@@ -232,7 +230,7 @@
     width: 100%;
     background: none;
     border: none;
-    color: #888;
+    color: var(--muted);
     padding: 8px 12px;
     border-radius: 6px;
     cursor: pointer;
@@ -247,21 +245,21 @@
 
 .comment-btn:hover,
 .share-btn:hover {
-    background: rgba(241, 196, 15, 0.1);
-    color: #f1c40f;
+    background: color-mix(in srgb, var(--accent-text) 10%, transparent);
+    color: var(--accent-text);
 }
 
 .share-btn:disabled {
     opacity: 0.45;
     cursor: not-allowed;
-    color: #777;
+    color: var(--muted);
     background: transparent;
 }
 
 .share-btn:disabled {
     opacity: 0.45;
     cursor: not-allowed;
-    color: #777;
+    color: var(--muted);
     background: transparent;
 }
 
